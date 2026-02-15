@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Detail - Lubcan Computers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .product-detail-container {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .product-main-image {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .product-main-image img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+    }
+
+    .product-info h1 {
+      font-size: 2.1rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin: 1.2rem 0;
+    }
+
+    .add-section {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .quantity button {
+      width: 40px;
+      height: 40px;
+      background: #f0f0f0;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .quantity input {
+      width: 60px;
+      text-align: center;
+      border: none;
+      font-size: 1.1rem;
+    }
+
+    .description, .specs {
+      margin: 2rem 0;
+      line-height: 1.7;
+    }
+
+    .specs table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .specs th, .specs td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    .specs th {
+      background: #f8f9fa;
+      width: 35%;
+    }
+
+    @media (max-width: 768px) {
+      .product-detail-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .product-main-image img {
+        max-height: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header – copy from previous pages -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Lubcan Computers</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-user"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+      </div>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+  </header>
+
+  <div class="product-detail-container" id="productDetail">
+    <!-- Content will be filled by JavaScript -->
+  </div>
+
+  <footer>
+    <p><strong>Lubcan Computers</strong> – Kitale Town, Nyayo Market, Room 137</p>
+    <p>Phone / WhatsApp: 0714 265 250 | Email: <a href="mailto:lubcancomp@gmail.com">lubcancomp@gmail.com</a></p>
+    <p style="margin-top:1.5rem; opacity:0.8;">© 2026 Lubcan Computers</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const products = [
+      { id:1, name:"HP EliteBook 840 G5", price:"KSh 48,000", img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800", cat:"laptops",
+        description: "Powerful business laptop with excellent battery life and strong performance for office work and light editing.",
+        specs: { Processor:"Intel Core i5-8250U", RAM:"8GB DDR4", Storage:"256GB SSD", Screen:"14\" FHD", OS:"Windows 10 Pro" }
+      },
+      { id:2, name:"Dell Desktop i5 16GB", price:"KSh 62,500", img:"https://images.unsplash.com/photo-1587202372775-4b0a2b8d0e0d?w=800", cat:"computers",
+        description: "Reliable desktop PC perfect for home office, students and small business use. Great value for money.",
+        specs: { Processor:"Intel Core i5-10400", RAM:"16GB DDR4", Storage:"512GB SSD + 1TB HDD", Graphics:"Intel UHD 630", OS:"Windows 11 Home" }
+      },
+      { id:3, name:"Logitech MK295 Combo", price:"KSh 4,200", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800", cat:"accessories",
+        description: "Silent wireless keyboard and mouse combo – perfect for quiet environments and comfortable typing.",
+        specs: { Connection:"2.4 GHz Wireless", Keyboard:"Full-size, spill-resistant", Mouse:"Silent clicks", Battery:"Up to 36 months" }
+      },
+      { id:4, name:"Lenovo IdeaPad 3", price:"KSh 58,000", img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800", cat:"laptops",
+        description: "Modern, slim laptop suitable for students, browsing, streaming and everyday productivity.",
+        specs: { Processor:"AMD Ryzen 5 5500U", RAM:"8GB DDR4", Storage:"512GB SSD", Screen:"15.6\" FHD", OS:"Windows 11 Home" }
+      }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = parseInt(urlParams.get('id'));
+    const product = products.find(p => p.id === id);
+
+    const container = document.getElementById('productDetail');
+
+    if (product) {
+      let specsHTML = '<table>';
+      for (let [key, value] of Object.entries(product.specs || {})) {
+        specsHTML += `<tr><th>${key}</th><td>${value}</td></tr>`;
+      }
+      specsHTML += '</table>';
+
+      container.innerHTML = `
+        <div class="product-main-image">
+          <img src="${product.img}" alt="${product.name}">
+        </div>
+
+        <div class="product-info">
+          <h1>${product.name}</h1>
+          <div class="product-price">${product.price}</div>
+
+          <div class="add-section">
+            <div class="quantity">
+              <button onclick="this.nextElementSibling.value = Math.max(1, parseInt(this.nextElementSibling.value) - 1)">-</button>
+              <input type="number" value="1" min="1" id="qty">
+              <button onclick="this.previousElementSibling.value = parseInt(this.previousElementSibling.value) + 1">+</button>
+            </div>
+            <button class="btn" style="padding:0.9rem 2.2rem; font-size:1.1rem;"
+              onclick="addToCart(${product.id}, '${product.name.replace(/'/g, "\\'")}', '${product.price}', '${product.img}')">
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="description">
+            <h3>Description</h3>
+            <p>${product.description}</p>
+          </div>
+
+          <div class="specs">
+            <h3>Specifications</h3>
+            ${specsHTML}
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = '<h2 style="text-align:center; padding:6rem 0;">Product not found</h2>';
+    }
+  </script>
+</body>
+</html>

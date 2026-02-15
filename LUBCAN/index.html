@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lubcan Computers - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Lubcan Computers</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <a href="index.html" class="active">Home</a>
+      </ul>
+
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-user"></i></a>
+        <a href="cart.html">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Lubcan Computers</h1>
+    <p>Quality computers, laptops & accessories in Kitale – Shop online or visit our physical store</p>
+    <div>
+      <a href="products.html" class="btn">Shop Now</a>
+      <a href="contact.html" class="btn btn-outline">Visit Shop</a>
+    </div>
+    <div style="margin-top:2.5rem; font-size:1.15rem;">
+      Kitale Town, Nyayo Market, Room 137<br>
+      Phone / WhatsApp: <strong>0714 265 250</strong> • lubcancomp@gmail.com
+    </div>
+  </section>
+
+  <h2 class="section-title">Our Categories</h2>
+  <div class="grid">
+    <a href="products.html?cat=computers" class="card">
+      <img src="https://images.unsplash.com/photo-1587202372775-4b0a2b8d0e0d?w=800" alt="Computers">
+      <div class="card-content">
+        <h3>Computers</h3>
+      </div>
+    </a>
+    <a href="products.html?cat=laptops" class="card">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800" alt="Laptops">
+      <div class="card-content">
+        <h3>Laptops</h3>
+      </div>
+    </a>
+    <a href="products.html?cat=accessories" class="card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Accessories">
+      <div class="card-content">
+        <h3>Accessories</h3>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <p><strong>Lubcan Computers</strong> – Kitale Town, Nyayo Market, Room 137</p>
+    <p>Phone / WhatsApp: 0714 265 250 | Email: <a href="mailto:lubcancomp@gmail.com">lubcancomp@gmail.com</a></p>
+    <p style="margin-top:1.5rem; opacity:0.8;">© 2026 Lubcan Computers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

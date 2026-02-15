@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Lubcan Computers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .contact-container {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-info h2, .map h2 {
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+      margin: 1.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .info-item i {
+      color: var(--cyan);
+      margin-right: 1rem;
+      font-size: 1.4rem;
+      width: 30px;
+      text-align: center;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .contact-form {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .map iframe {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Lubcan Computers</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-user"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+      </div>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+  </header>
+
+  <div class="contact-container">
+    <div>
+      <h2>Get in Touch</h2>
+
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <strong>Physical Location:</strong><br>
+        Kitale Town, Nyayo Market, Room 137
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-phone"></i>
+        <strong>Phone / WhatsApp:</strong><br>
+        0714 265 250
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <strong>Email:</strong><br>
+        <a href="mailto:lubcancomp@gmail.com">lubcancomp@gmail.com</a>
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-clock"></i>
+        <strong>Working Hours:</strong><br>
+        Monday – Saturday: 8:00 AM – 6:00 PM
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <h2>Send us a Message</h2>
+        <form>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" required></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%; padding:1rem; font-size:1.1rem;">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="map" style="max-width:1100px; margin:3rem auto; padding:0 1.5rem;">
+    <h2>Find Us</h2>
+    <!-- Replace with more accurate coordinates if you have them -->
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.794!2d35.006!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17855!2sNyayo!5e0!3m2!1sen!2ske!4v169!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <footer>
+    <p><strong>Lubcan Computers</strong> – Kitale Town, Nyayo Market, Room 137</p>
+    <p>Phone / WhatsApp: 0714 265 250 | Email: <a href="mailto:lubcancomp@gmail.com">lubcancomp@gmail.com</a></p>
+    <p style="margin-top:1.5rem; opacity:0.8;">© 2026 Lubcan Computers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
